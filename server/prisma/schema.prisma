@@ -33,9 +33,47 @@ model Product {
 }
 
 model Ingredient {
+  cost       Decimal   @default(0) @db.Decimal(12, 2)
+  supplierId Int?
+  supplier   Supplier? @relation(fields: [supplierId], references: [id], onDelete: SetNull)
   id           Int     @id @default(autoincrement())
   name         String  @unique
   unit         String
   stock        Decimal @db.Decimal(12, 3)
   reorderLevel Decimal @db.Decimal(12, 3)
+}
+model Supplier {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique
+  phone       String       @default("")
+  ingredients Ingredient[]
+}
+model Staff {
+  id       Int      @id @default(autoincrement())
+  name     String
+  role     String
+  phone    String   @default("")
+  salary   Decimal  @db.Decimal(12, 2)
+  hireDate DateTime
+  status   String
+}
+model Sale {
+  id        Int      @id @default(autoincrement())
+  items     Json
+  total     Decimal  @db.Decimal(12, 2)
+  payment   String
+  note      String   @default("")
+  createdAt DateTime @default(now())
+}
+model Order {
+  id        Int      @id @default(autoincrement())
+  customer  String
+  phone     String   @default("")
+  dueDate   DateTime
+  deposit   Decimal  @db.Decimal(12, 2)
+  items     Json
+  total     Decimal  @db.Decimal(12, 2)
+  note      String   @default("")
+  status    String   @default("New")
+  createdAt DateTime @default(now())
 }

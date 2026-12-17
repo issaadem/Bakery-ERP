@@ -1,20 +1,27 @@
 import { Routes, Route } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./pages/Dashboard";
-import Placeholder from "./pages/Placeholder"; import Stock from "./pages/Stock"; import Products from "./pages/Products";
-
-const pages = ["Products", "Inventory", "Sales", "Orders", "Staff", "Finances", "Settings"];
+import Products from "./pages/Products";
+import Inventory from "./pages/Inventory";
+import Sales from "./pages/Sales";
+import Orders from "./pages/Orders";
+import Staff from "./pages/Staff";
+import Placeholder from "./pages/Placeholder";
 
 export default function App() {
   return (
     <div className="min-h-screen md:flex">
       <Sidebar />
-      <main className="flex-1 p-6 md:p-12">
+      <main className="min-w-0 flex-1 p-6 md:p-12">
         <Routes>
-          <Route path="/" element={<Dashboard />} /><Route path="/products" element={<Products />} /><Route path="/inventory" element={<Stock key="i" kind="ingredients" />} />
-          {pages.map((p) => (
-            <Route key={p} path={"/" + p.toLowerCase()} element={<Placeholder title={p} />} />
-          ))}
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/inventory" element={<Inventory />} />
+          <Route path="/sales" element={<Sales />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/staff" element={<Staff />} />
+          <Route path="/finances" element={<Placeholder title="Finances" />} />
+          <Route path="/settings" element={<Placeholder title="Settings" />} />
         </Routes>
       </main>
     </div>
