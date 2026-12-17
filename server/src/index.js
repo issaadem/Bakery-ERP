@@ -5,7 +5,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { PrismaClient } from "@prisma/client";
 
-const db = new PrismaClient();
+import stockRouter from "./stock.js"; const db = new PrismaClient();
 const app = express();
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
@@ -56,7 +56,7 @@ app.get("/api/auth/me", safe(async (req, res) => {
   res.json(publicUser(user));
 }));
 
-app.use((err, req, res, next) => {
+app.use("/api", stockRouter(db)); app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ error: "Something went wrong on the server" });
 });

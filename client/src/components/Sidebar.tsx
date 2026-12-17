@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom"; import { useAuth } from "../Auth";
 import { LayoutDashboard, Croissant, Boxes, ShoppingCart, ClipboardList,
   Users, Wallet, Settings, Download, LogOut } from "lucide-react";
 
@@ -13,7 +13,7 @@ const links = [
   { to: "/settings", label: "Settings", Icon: Settings }
 ];
 
-export default function Sidebar() {
+export default function Sidebar() { const { user, signOut } = useAuth();
   return (
     <aside className="flex flex-col bg-crust text-stone-300 md:sticky md:top-0 md:h-screen md:w-72 md:overflow-y-auto">
       <div className="flex items-center gap-4 p-6">
@@ -33,9 +33,9 @@ export default function Sidebar() {
         ))}
       </nav>
       <div className="mt-auto space-y-4 border-t border-white/10 p-7">
-        <div className="font-semibold text-white">Adem</div>
+        <div className="font-semibold text-white">{user.name}</div><div className="text-sm">{user.email}</div>
         <button disabled className="flex gap-3"><Download size={20} /> Export to Excel</button>
-        <button disabled className="flex gap-3"><LogOut size={20} /> Sign out</button>
+        <button onClick={signOut} className="flex gap-3"><LogOut size={20} /> Sign out</button>
       </div>
     </aside>
   );

@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "Product" ADD COLUMN     "active" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN     "category" TEXT NOT NULL DEFAULT 'Bread',
+ADD COLUMN     "cost" DECIMAL(12,2) NOT NULL DEFAULT 0,
+ADD COLUMN     "unit" TEXT NOT NULL DEFAULT 'piece';
