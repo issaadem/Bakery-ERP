@@ -77,3 +77,10 @@ model Order {
   status    String   @default("New")
   createdAt DateTime @default(now())
 }
+model Expense {
+  id       Int      @id @default(autoincrement())
+  date     DateTime
+  amount   Decimal  @db.Decimal(12, 2)
+  category String
+  note     String   @default("")
+}

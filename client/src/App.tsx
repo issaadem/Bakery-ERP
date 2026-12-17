@@ -5,7 +5,7 @@ import Products from "./pages/Products";
 import Inventory from "./pages/Inventory";
 import Sales from "./pages/Sales";
 import Orders from "./pages/Orders";
-import Staff from "./pages/Staff";
+import Staff from "./pages/Staff"; import Finances from "./pages/Finances";
 import Placeholder from "./pages/Placeholder";
 
 export default function App() {
@@ -20,7 +20,7 @@ export default function App() {
           <Route path="/sales" element={<Sales />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/staff" element={<Staff />} />
-          <Route path="/finances" element={<Placeholder title="Finances" />} />
+          <Route path="/finances" element={<Finances />} />
           <Route path="/settings" element={<Placeholder title="Settings" />} />
         </Routes>
       </main>
